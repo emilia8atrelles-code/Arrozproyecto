@@ -1,0 +1,113 @@
+import discord
+import random
+from discord.ext import commands
+import os
+import random
+import requests
+
+intents = discord.Intents.default()
+intents.message_content = True
+
+bot = commands.Bot(command_prefix='', intents=intents)
+
+@bot.event
+async def on_ready():
+    print(f'We have logged in as {bot.user}')
+
+@bot.command()
+async def ayuda(ctx):
+    await ctx.send(f'Hola,me llamo {bot.user}! y vengo a ayudarte a que veas que puedes reciclar y que no,usa estos codigos para ver si se puede reciclar o no!:\nplastico\npapel\ncarton\nvidrio\nlatas\nfocos\nesponja\nceramicarota\npapelencerrado\nvasosdepapel')
+
+@bot.command()
+async def plastico(ctx):
+    img_name = random.choice(os.listdir("plastico"))
+    mensaje = "Plastico:\nEl plástico reciclado se separa por tipo, se tritura en pedacitos, se lava y después se derrite para convertirlo en gránulos. Esos gránulos sirven para fabricar botellas nuevas, ropa hecha con fibras recicladas, juguetes, bolsas y otros envases."  # Mensaje aleatorio
+    
+    with open(f'plastico/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def papel(ctx):
+    img_name = random.choice(os.listdir("papel"))
+    mensaje = "Papel:\nEl papel reciclado se junta, se mezcla con agua para formar una pulpa, se le quita la tinta y se limpia. Luego esa pulpa se prensa y se seca para crear nuevas hojas de papel, cartón, cuadernos o empaques."  # Mensaje aleatorio
+    
+    with open(f'papel/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def carton(ctx):
+    img_name = random.choice(os.listdir("carton"))
+    mensaje = "carton:\nEl cartón reciclado se recoge y se separa según su tipo. Luego se mezcla con agua para formar una pulpa, igual que el papel, y se limpia para quitar tintas, pegamentos y suciedad. Esa pulpa se prensa y se seca para crear cartón nuevo, que después se usa para fabricar cajas, empaques, tubos de cartón, cartón corrugado y bandejas. Reciclar cartón ahorra mucha energía y reduce la cantidad de basura que llega a los vertederos."  # Mensaje aleatorio
+    
+    with open(f'carton/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+
+@bot.command()
+async def vidrio(ctx):
+    img_name = random.choice(os.listdir("vidrio"))
+    mensaje = "vidrio:\nEl vidrio reciclado se recoge y se separa por colores. Luego se limpia para quitar tapas, etiquetas y restos de suciedad. Después se tritura en pedacitos llamados calcín, que se derriten a altas temperaturas para formar vidrio nuevo. Ese vidrio fundido se moldea otra vez para fabricar botellas, frascos, vasos y envases. El vidrio es uno de los materiales más eficientes para reciclar porque puede reutilizarse infinitas veces sin perder calidad."  # Mensaje aleatorio
+    
+    with open(f'vidrio/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def latas(ctx):
+    img_name = random.choice(os.listdir("latas"))
+    mensaje = "latas:\nLas latas se separan primero por tipo: las de bebidas suelen ser de aluminio y las de comida de acero estañado. Luego se limpian para quitar restos de comida y etiquetas. Después se trituran en pedacitos y se fundan a altas temperaturas. El aluminio y el acero derretidos se moldean nuevamente para fabricar latas nuevas, piezas de autos, bicicletas, herramientas y otros productos metálicos. El aluminio es especialmente valioso porque puede reciclarse infinitas veces sin perder calidad."  # Mensaje aleatorio
+    
+    with open(f'latas/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def focos(ctx):
+    img_name = random.choice(os.listdir("focos"))
+    mensaje = "focos:\nLas bombillas y focos comunes no son reciclables porque están hechos de una combinación de vidrio, metal y, en algunos casos, químicos internos. Esa mezcla es difícil de separar y puede ser peligrosa. Los focos también pueden romperse fácilmente, lo que complica su manejo en las máquinas de reciclaje."  # Mensaje aleatorio
+    
+    with open(f'focos/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def esponja(ctx):
+    img_name = random.choice(os.listdir("esponja"))
+    mensaje = "esponja:\nLas esponjas de cocina no se pueden reciclar porque están hechas de mezclas de plásticos y materiales sintéticos que no pueden separarse en los centros de reciclaje. Además, se contaminan con comida, grasa y bacterias, lo que las convierte en un material sucio e inseguro para procesar."  # Mensaje aleatorio
+    
+    with open(f'esponja/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+
+@bot.command()
+async def ceramicarota(ctx):
+    img_name = random.choice(os.listdir("ceramicarota"))
+    mensaje = "ceramica rota:\nLa cerámica rota no se recicla porque está hecha de materiales cocidos a temperaturas muy altas, lo que la vuelve demasiado dura y diferente del vidrio común. No se derrite igual ni se puede mezclar con vidrio reciclado, así que contamina todo el lote si se intenta procesar."  # Mensaje aleatorio
+    
+    with open(f'ceramicarota/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def papelencerrado(ctx):
+    img_name = random.choice(os.listdir("papelencerrado"))
+    mensaje = "papel encerrado:\nEl papel encerado o plastificado no se puede reciclar porque tiene una capa de cera o plástico pegada al papel. Esa capa no se separa durante el proceso de reciclaje y arruina la pulpa, lo que hace imposible convertirlo en papel nuevo."  # Mensaje aleatorio
+    
+    with open(f'papelencerrado/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+@bot.command()
+async def vasosdepapel(ctx):
+    img_name = random.choice(os.listdir("vasosdepapel"))
+    mensaje = "vasos de papel:\nLos vasos de papel con recubrimiento plástico tampoco son reciclables porque están hechos de papel por fuera y una capa de plástico por dentro para evitar que se filtren los líquidos. Esa combinación está muy unida y las máquinas no pueden separar ambos materiales, así que no sirven para hacer pulpa reciclada."  # Mensaje aleatorio
+    
+    with open(f'vasosdepapel/{img_name}', 'rb') as f:
+        picture = discord.File(f)
+        await ctx.send(content=mensaje, file=picture)
+
+bot.run("")
